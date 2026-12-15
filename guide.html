@@ -419,7 +419,7 @@ th{background:var(--surface-2);font-weight:600}
   <ol>
     <li>When the delivery arrives, open the purchase and click <span class="ui">Receive goods</span>.</li>
     <li>Enter the date, the <b>DO number</b> and the quantity received for each item (the outstanding quantity is filled in). Partial deliveries are fine: the status becomes <b>Partly received</b> until everything arrives.</li>
-    <li><b>New asset / machine items</b> are not added to the asset register automatically. After receiving, click <span class="ui">Capitalise as asset</span> on the item, check the name, category, department and location, and save. Each unit gets its own asset record with a temporary code (AST-PO…); change it to the fixed asset no. once accounts register it. If an admin later uses <span class="ui">Undo receipt</span>, the assets capitalised from that delivery are deleted too, unless they are already used on a work order or other record.</li>
+    <li><b>New asset / machine items</b> are not added to the asset register automatically. After receiving, click <span class="ui">Register as asset</span> on the item, check the name, category, department and location, and save. Each unit gets its own asset record with a temporary code (AST-PO…); if accounts capitalise it, change the code to the fixed asset no.; if not (low-value items), give it a plain equipment code. If an admin later uses <span class="ui">Undo receipt</span>, the assets registered from that delivery are deleted too, unless they are already used on a work order or other record.</li>
     <li>Store items are added to stock automatically, with the PO and DO number in the part's stock movements.</li>
     <li>Attach a photo of the DO under Attachments.</li>
   </ol>
