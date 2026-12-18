@@ -1,4 +1,5 @@
 import os,mimetypes
+mimetypes.add_type("text/javascript",".mjs")
 from playwright.sync_api import sync_playwright
 import sys as _s
 HERE=os.path.dirname(os.path.abspath(__file__));REPO=_s.argv[1] if len(_s.argv)>1 and _s.argv[1].startswith('/') else os.path.dirname(HERE)
