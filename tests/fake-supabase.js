@@ -25,7 +25,7 @@ const RPC={
   delete_doc:a=>{docs.delete(a.p_coll+'/'+a.p_id);tomb.push({coll:a.p_coll,id:a.p_id,seq:++seq});return{ok:true}},
   stock_move:a=>{const r=docs.get('parts/'+a.p_id);const d=clone(r.data);const p=me();const q=a.p_type==='Adjust'?(+a.p_count-(+d.qty||0)):+a.p_delta;d.qty=(+d.qty||0)+q;
     d.moves=(d.moves||[]).concat([{at:now(),by:p.id,name:p.name,type:a.p_type,qty:q,bal:d.qty,date:a.p_date,ref:a.p_ref,note:a.p_note}]);return{doc:saveDoc('parts',a.p_id,d,a.p_type+' '+q)}},
-  po_receive:a=>{const r=docs.get('purchases/'+a.p_id);const d=clone(r.data);const p=me();d.receipts=(d.receipts||[]).concat([{at:now(),by:p.id,name:p.name,date:a.p_date,doNo:a.p_do,note:a.p_note,lines:a.p_lines}]);d.status='Received';return{doc:saveDoc('purchases',a.p_id,d,'Goods received')}},
+  po_receive:a=>{const r=docs.get('purchases/'+a.p_id);const d=clone(r.data);const p=me();d.receipts=(d.receipts||[]).concat([{at:now(),by:p.id,name:p.name,date:a.p_date,doNo:a.p_do,note:a.p_note,lines:(a.p_lines||[]).filter(x=>+x.qty>0)}]);d.status=(d.lines||[]).every(l=>d.receipts.reduce((t,r)=>t+(r.lines||[]).filter(x=>x.lid===l.lid).reduce((u,x)=>u+(+x.qty||0),0),0)>=(+l.qty||0))?'Received':'Partly received';return{doc:saveDoc('purchases',a.p_id,d,'Goods received')}},
   admin_update_user:()=>({ok:true}),import_docs:a=>({imported:a.p_docs.length})};
 const listeners=[];
 const auth={

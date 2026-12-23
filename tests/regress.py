@@ -57,8 +57,8 @@ with sync_playwright() as p:
         pg.evaluate(f"recvForm('{pid}')");pg.wait_for_timeout(500);save()
         assert pg.evaluate(f"S.purchases['{pid}'].status") in ('Received','Partly received'),pg.evaluate(f"S.purchases['{pid}'].status")
         pg.evaluate(f"invForm('{pid}')");pg.wait_for_timeout(400);pg.fill('#f_invNo','INV-1');pg.fill('#f_sapRef','PU-1');save()
-        pg.evaluate(f"invForm('{pid}')");pg.wait_for_timeout(400);pg.fill('#f_invNo','INV-2');save()
-        assert pg.evaluate(f"S.purchases['{pid}'].inv.invNo")=='INV-2'
+        pg.evaluate(f"invForm('{pid}',S.purchases['{pid}'].invoices[0].iid)");pg.wait_for_timeout(400);pg.fill('#f_invNo','INV-2');save()
+        assert pg.evaluate(f"S.purchases['{pid}'].invoices.map(i=>i.invNo).join()")=='INV-2'
     step('purchase PR → approve → PO → receive → invoice → invoice edit',s4)
     # 5 stock issue
     def s5():
