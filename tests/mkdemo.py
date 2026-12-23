@@ -9,6 +9,7 @@ profiles=[
  dict(id=QA,email='qa@demo.my',name='QA Executive (demo)',role='editor',active=True,incident_access=True,can_approve=False,created_at='2026-10-02T02:00:00Z'),
  dict(id=TECH,email='tech@demo.my',name='Technician (demo)',role='editor',active=True,incident_access=False,can_approve=False,created_at='2026-10-03T02:00:00Z'),
  dict(id=VIEW,email='viewer@demo.my',name='Supervisor (demo)',role='viewer',active=True,incident_access=False,can_approve=False,created_at='2026-10-05T02:00:00Z'),
+ dict(id='00000000-0000-4000-8000-000000000009',email='accounts@demo.my',name='Accounts (demo)',role='assets',active=True,incident_access=False,can_approve=False,created_at='2026-10-06T02:00:00Z'),
  dict(id=NEW,email='newstaff@demo.my',name='New Staff (demo)',role='viewer',active=False,incident_access=False,can_approve=False,created_at=ts(-1).replace('.000Z','Z'))]
 def H(act,n=-30,who='Demo Admin',by=ADMIN):return [dict(at=ts(n),by=by,name=who,act=act)]
 docs=[]
