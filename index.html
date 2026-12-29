@@ -187,7 +187,19 @@ body.fest main{position:relative;z-index:1}
 #fest-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;font-style:normal;text-shadow:0 0 6px rgba(255,255,255,.6);animation:festfall linear infinite;will-change:transform}
 @keyframes festfall{to{transform:translate3d(var(--dx,20px),110vh,0) rotate(220deg)}}
 @media (prefers-reduced-motion:reduce){#fest-snow{display:none}}
-@media print{#fest-snow,.fest-bar{display:none!important}body.fest{background:#fff!important}html.fest:root:root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--muted:#444;--line:#999;color-scheme:light}}
+/* New Year 2027 phase (29/12 - 05/01): gold + violet glows, fireworks canvas */
+body.fest.ny{background-image:
+  radial-gradient(ellipse 70% 50% at 50% -10%, rgba(120,110,230,.38), transparent 70%),
+  radial-gradient(ellipse 50% 38% at 0% 100%, rgba(170,70,200,.22), transparent 70%),
+  radial-gradient(ellipse 50% 38% at 100% 100%, rgba(230,180,60,.22), transparent 70%)}
+body.fest.ny header.top{background:linear-gradient(90deg,rgba(14,33,66,.97),rgba(58,34,110,.96) 50%,rgba(14,33,66,.97));border-bottom:3px solid #e9c35a}
+body.fest.ny .fest-bar{background:linear-gradient(90deg,#fff3cc,#ffe6f3,#e9e6ff,#fff3cc);background-size:300% 100%;animation:nyshine 8s linear infinite;color:#4a1f6e}
+body.fest.ny .fest-bar .x{color:#4a1f6e}
+@keyframes nyshine{to{background-position:300% 0}}
+.ny-tag{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:999px;background:linear-gradient(90deg,#e9c35a,#f6e3a1,#e9c35a);color:#3b2400;font-weight:800;font-size:12px;letter-spacing:.06em;vertical-align:middle;box-shadow:0 0 12px rgba(233,195,90,.55)}
+#fest-fw{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){#fest-fw{display:none}body.fest.ny .fest-bar{animation:none}}
+@media print{#fest-snow,#fest-fw,.ny-tag,.fest-bar{display:none!important}body.fest{background:#fff!important}html.fest:root:root{--bg:#fff;--surface:#fff;--surface-2:#fff;--ink:#000;--muted:#444;--line:#999;color-scheme:light}}
 </style>
 
 </head><body>
@@ -2797,8 +2809,9 @@ start();
   const FROM="2026-12-23", TO="2027-01-05";
   const d=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
   const on=()=>{const x=d();return x>=FROM&&x<=TO};
-  const msg=()=>{const ny=d()>="2027-01-01", ms=(typeof LANG!=='undefined'&&LANG==='ms');
-    return ny?(ms?'🎆 Selamat Tahun Baru 2027! 🎉':'🎆 Happy New Year 2027! 🎉'):(ms?'🎄 Selamat Hari Natal & Selamat Tahun Baru 2027! ✨':'🎄 Merry Christmas & Happy New Year 2027! ✨')};
+  const NY="2026-12-29", isNY=()=>d()>=NY;
+  const msg=()=>{const ms=(typeof LANG!=='undefined'&&LANG==='ms');
+    return isNY()?(ms?'🎆 Selamat Datang 2027! Selamat Tahun Baru, semoga ceria dan makmur! 🎉':'🎆 Welcome 2027! Wishing everyone a Happy & Prosperous New Year! 🎉'):(ms?'🎄 Selamat Hari Natal & Selamat Tahun Baru 2027! ✨':'🎄 Merry Christmas & Happy New Year 2027! ✨')};
   const hidden=()=>{try{return sessionStorage.getItem('gfb_cmms_fest_x')===d()}catch(e){return false}};
   function bar(){const h=document.querySelector('header.top');if(!h)return;let b=document.getElementById('festBar');
     if(!on()||hidden()){if(b)b.remove();return}
@@ -2806,9 +2819,40 @@ start();
       b.innerHTML='<span></span><button type="button" class="x" aria-label="close">×</button>';h.appendChild(b);
       b.querySelector('.x').onclick=()=>{try{sessionStorage.setItem('gfb_cmms_fest_x',d())}catch(e){}b.remove();if(typeof setStick==='function')setStick()}}
     b.querySelector('span').textContent=msg();}
+  /* fireworks: light canvas, pauses when the tab is hidden, off for reduced-motion and print */
+  let fw=null;
+  function fireworks(){if(fw)return;const cv=document.createElement('canvas');cv.id='fest-fw';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+    const g=cv.getContext('2d');let W=0,H=0,R=1;const small=()=>W<700;
+    const size=()=>{R=Math.min(window.devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;g.setTransform(R,0,0,R,0,0)};size();addEventListener('resize',size);
+    const COLS=['#ffd166','#ff6b9d','#7cd6ff','#b39dff','#7dffb0','#ff9f43','#ffffff','#f6e3a1'];
+    const rockets=[],sparks=[];let last=0,next=300,raf=0;
+    const launch=(x,big)=>{rockets.push({x:x??W*(.12+Math.random()*.76),y:H+10,vx:(Math.random()-.5)*1.2,vy:-(H*.0105+Math.random()*H*.004)-6,ty:H*(.12+Math.random()*.33),c:COLS[Math.random()*COLS.length|0],big})};
+    const burst=(r)=>{const n=(small()?36:70)*(r.big?1.5:1),c2=Math.random()<.35?COLS[Math.random()*COLS.length|0]:r.c,ring=Math.random()<.3,sp=(small()?2.6:3.6)*(r.big?1.25:1);
+      for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.2,v=ring?sp:sp*(.35+Math.random()*.75);
+        sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,dec:.009+Math.random()*.012,c:i%3?r.c:c2,tw:Math.random()<.25})}};
+    function frame(t){raf=requestAnimationFrame(frame);if(!last)last=t;const dt=Math.min(50,t-last);last=t;
+      g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+      next-=dt;if(next<=0){launch();if(Math.random()<.3)setTimeout(()=>launch(),160);next=small()?1400+Math.random()*1300:850+Math.random()*1100}
+      for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.09;g.fillStyle=r.c;g.globalAlpha=.9;g.fillRect(r.x-1,r.y-1,2.2,7);
+        if(r.y<=r.ty||r.vy>=-1){burst(r);rockets.splice(i,1)}}
+      for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life-=p.dec;
+        if(p.life<=0){sparks.splice(i,1);continue}g.globalAlpha=Math.max(0,p.life)*(p.tw&&Math.random()<.4?.3:.95);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,1.7,0,6.283);g.fill()}
+      g.globalAlpha=1}
+    const go=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame)}},stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():go());
+    fw={cv,stop,go};go();
+    // a cheerful opening salvo
+    [0,250,500].forEach((ms,i)=>setTimeout(()=>launch(W*(.25+.25*i),true),ms))}
   function setup(){const o=on();document.body.classList.toggle('fest',o);document.documentElement.classList.toggle('fest',o);
+    const ny=o&&isNY();document.body.classList.toggle('ny',ny);
     let sn=document.getElementById('fest-snow');bar();if(typeof setStick==='function')try{setStick()}catch(e){}
-    if(!o){if(sn)sn.remove();return}if(sn)return;
+    const h1=document.querySelector('header.top .brand h1');let tg=document.getElementById('nyTag');
+    if(ny&&h1&&!tg){tg=document.createElement('span');tg.id='nyTag';tg.className='ny-tag';tg.textContent='2027';h1.appendChild(tg)}else if(!ny&&tg)tg.remove();
+    if(!o||ny){if(sn)sn.remove()}
+    if(!ny&&fw){fw.stop();fw.cv.remove();fw=null}
+    if(!o)return;
+    if(ny){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)fireworks();return}
+    if(sn)return;
     sn=document.createElement('div');sn.id='fest-snow';sn.setAttribute('aria-hidden','true');
     const small=window.innerWidth<600,n=small?26:48,ch=['❄','❅','❆','❄','•'];
     for(let i=0;i<n;i++){const f=document.createElement('i');f.textContent=ch[i%ch.length];f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(12+Math.random()*14)+'px';
