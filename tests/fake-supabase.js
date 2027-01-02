@@ -12,7 +12,7 @@ function query(table){const st={};const b={
   then(res,rej){let data=table==='docs'?[...docs.values()].map(clone):table==='tombstones'?tomb.slice():table==='profiles'?clone(D.profiles):[];
     if(st.gt)data=data.filter(r=>+r[st.gt[0]]>+st.gt[1]);if(st.eq)data=data.filter(r=>r[st.eq[0]]===st.eq[1]);
     if(st.order)data.sort((x,y)=>x[st.order]>y[st.order]?1:x[st.order]<y[st.order]?-1:0);
-    if(st.range)data=data.slice(st.range[0],st.range[1]+1);
+    {const MX=window.__MAXROWS||1000;const a0=st.range?st.range[0]:0,b0=st.range?st.range[1]+1:data.length;data=data.slice(a0,Math.min(b0,a0+MX));}
     return Promise.resolve({data,error:null}).then(res,rej)}};return b}
 function saveDoc(coll,id,data,act){const k=coll+'/'+id,prev=docs.get(k);const p=me();const t=now();
   const h=((prev&&prev.data.history)||[]).concat([{at:t,by:p&&p.id,name:p&&p.name,act:act||'Saved'}]);
