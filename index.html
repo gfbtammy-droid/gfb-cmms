@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d6b5f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GFB Maint">
+<meta name="theme-color" content="#0e2340"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GFB Maint">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>GFB FOOD - CMMS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a plant-room register. Header with module tabs, summary tiles first, then scannable tables; records open in a side drawer, edits in a sheet. */
 :root{
@@ -164,6 +164,77 @@ td.mono,td .mono{white-space:nowrap}
 @media (max-width:560px){.line{grid-template-columns:1fr 70px 34px}.line .lc{display:none}.hist div{grid-template-columns:1fr}.brand h1{font-size:22px}}
 @media (prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}}}
 .so-it{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,2fr) minmax(0,1.1fr) 64px minmax(0,2fr) auto;gap:6px;margin-bottom:6px;align-items:center}.so-col{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.3fr) minmax(0,1.6fr);gap:6px;align-items:center;margin-bottom:8px}.so-col>label:last-child{grid-column:1/-1}@media(max-width:760px){.so-it{grid-template-columns:1fr 1fr}.so-it .so-a,.so-it .so-n{grid-column:1/-1}.so-col{grid-template-columns:1fr}}
+
+/* ===================== GFB design v2 (Jan 2027): navy header, clean cards, matches Production Management ===================== */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --surface-2:#f7f8fa; --ink:#111827; --muted:#667085; --line:#e5e8ee;
+  --accent:#157a52; --accent-soft:#e7f5ee; --accent-ink:#ffffff;
+  --ok:#15803d; --ok-soft:#e6f6ec; --warn:#b45309; --warn-soft:#fff4e0; --bad:#c2281d; --bad-soft:#fdecea; --info:#1d5fd1; --info-soft:#e8f0fd;
+  --navy:#0e2340; --navy-2:#13305a; --navy-ink:#c9d3e3;
+  --shadow:0 12px 32px rgba(16,24,40,.14);
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1420; --surface:#151e2d; --surface-2:#1c2636; --ink:#e7ecf3; --muted:#98a3b5; --line:#253045;
+  --accent:#3fbf88; --accent-soft:#15352a; --accent-ink:#05170f;
+  --ok:#6fd39a; --ok-soft:#173326; --warn:#f2b049; --warn-soft:#3a2c12; --bad:#ff8a80; --bad-soft:#3b1d1b; --info:#8ab4f8; --info-soft:#1b2a40;
+  --navy:#0a1628; --navy-2:#10223d}}
+:root[data-theme="dark"]{
+  --bg:#0d1420; --surface:#151e2d; --surface-2:#1c2636; --ink:#e7ecf3; --muted:#98a3b5; --line:#253045;
+  --accent:#3fbf88; --accent-soft:#15352a; --accent-ink:#05170f; --navy:#0a1628; --navy-2:#10223d}
+body{font-size:14px;letter-spacing:-.005em}
+/* header: navy band, white brand, pill tabs */
+header.top{background:linear-gradient(90deg,var(--navy),var(--navy-2));border-bottom:0;color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.brand{padding-block:14px 10px}
+.brand h1{font-family:var(--f-body);font-weight:700;font-size:18px;letter-spacing:-.01em;color:#fff;display:flex;align-items:center;gap:10px}
+.brand h1::before{content:"G";display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;flex:none}
+.brand .sub{color:var(--navy-ink);text-transform:none;letter-spacing:0;font-size:12.5px;margin-top:3px;padding-left:42px}
+.brand .me{color:var(--navy-ink)}
+.guide-lk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff;border-radius:8px;font-weight:600}
+.guide-lk:hover{background:rgba(255,255,255,.14)!important}
+.lang-seg{border-radius:8px;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.lang-seg button{color:var(--navy-ink)}
+nav.tabs{gap:4px;padding-bottom:10px}
+nav.tabs button{border:0;border-radius:8px;padding:8px 12px;color:var(--navy-ink);font-weight:550}
+nav.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.tabs button[aria-current="true"]{color:#fff;background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+nav.tabs .n{font-family:var(--f-body);font-weight:700}
+/* headings */
+h2{font-family:var(--f-body);font-weight:700;font-size:21px;letter-spacing:-.02em}
+h3{font-family:var(--f-body);font-weight:650;font-size:15.5px;letter-spacing:0}
+.lbl{text-transform:none;letter-spacing:0;font-size:12px;color:#475467}
+.sec{font-family:var(--f-body);font-weight:650;font-size:14.5px;letter-spacing:0}
+.empty b{font-family:var(--f-body);font-weight:650;font-size:17px}
+/* cards, tiles, panels */
+.panel,.tbl-wrap{border-radius:12px;border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.panel{padding:16px 18px}
+.tile{border-radius:12px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05);padding:14px 16px 14px 18px;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.tile.bad::before{background:var(--bad)}.tile.warn::before{background:var(--warn)}.tile.ok::before{background:var(--ok)}.tile.info::before{background:var(--info)}
+.tile b{font-family:var(--f-body);font-weight:700;font-size:28px;letter-spacing:-.02em}
+.tile.bad,.tile.warn,.tile.ok,.tile.info{border-top-color:var(--line)}
+header.top #meb{color:#fff!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.25)!important}
+header.top #meb span:not(.av){color:#fff!important}
+.tile:hover{border-color:#c9d2de;box-shadow:0 4px 14px rgba(16,24,40,.08)}
+/* tables */
+th{text-transform:none;letter-spacing:.01em;font-size:12px;color:#475467;background:#f7f8fa}
+td{border-bottom-color:#eef1f5}
+tbody tr:hover td{background:#f5f8fd}
+@media (prefers-color-scheme:dark){ th{background:var(--surface-2);color:var(--muted)} td{border-bottom-color:var(--line)} tbody tr:hover td{background:var(--surface-2)} .lbl{color:var(--muted)} }
+/* controls */
+input[type=search],input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],input[type=password],select,textarea{border-radius:8px}
+.btn{border-radius:8px;font-weight:600;border-color:#d7dce4;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn:hover{border-color:#b9c2cf;background:#f8fafc}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#116a47;filter:none}
+@media (prefers-color-scheme:dark){ .btn{border-color:var(--line)} .btn:hover{background:var(--surface-2)} .btn.pri{color:var(--accent-ink)} }
+.pill{border-radius:6px;font-weight:600}
+.x{border-radius:8px}
+.drawer .hd h2,.sheet .hd h2{font-size:18px}
+.sheet{border-radius:14px}
+.bar i{background:var(--accent);border-radius:3px 3px 0 0}
+.toast{border-radius:10px}
 
 /* ===== Festive season 23/12/2026 - 05/01/2027 (switches itself off) ===== */
 html.fest:root:root{
